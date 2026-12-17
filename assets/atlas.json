@@ -1,0 +1,291 @@
+{
+ "image": "atlas.png",
+ "size": {
+  "w": 512,
+  "h": 155
+ },
+ "frames": {
+  "player_base": {
+   "x": 0,
+   "y": 0,
+   "w": 26,
+   "h": 30
+  },
+  "npc_blacksmith": {
+   "x": 27,
+   "y": 0,
+   "w": 26,
+   "h": 30
+  },
+  "npc_herbalist": {
+   "x": 54,
+   "y": 0,
+   "w": 26,
+   "h": 30
+  },
+  "npc_scout": {
+   "x": 81,
+   "y": 0,
+   "w": 26,
+   "h": 30
+  },
+  "enemy_chaser": {
+   "x": 108,
+   "y": 0,
+   "w": 26,
+   "h": 24
+  },
+  "enemy_spitter": {
+   "x": 135,
+   "y": 0,
+   "w": 26,
+   "h": 28
+  },
+  "enemy_brute_miniboss": {
+   "x": 162,
+   "y": 0,
+   "w": 48,
+   "h": 46
+  },
+  "tree_tall_pine": {
+   "x": 211,
+   "y": 0,
+   "w": 32,
+   "h": 44
+  },
+  "tree_mossy_oak": {
+   "x": 244,
+   "y": 0,
+   "w": 36,
+   "h": 38
+  },
+  "tree_dead_twisted": {
+   "x": 281,
+   "y": 0,
+   "w": 32,
+   "h": 44
+  },
+  "rock_boulder_cluster": {
+   "x": 314,
+   "y": 0,
+   "w": 36,
+   "h": 26
+  },
+  "rock_slate_stepping_stones": {
+   "x": 351,
+   "y": 0,
+   "w": 36,
+   "h": 18
+  },
+  "rock_cliff_corner": {
+   "x": 388,
+   "y": 0,
+   "w": 36,
+   "h": 36
+  },
+  "plant_fern_bush": {
+   "x": 425,
+   "y": 0,
+   "w": 28,
+   "h": 22
+  },
+  "plant_grass_tuft": {
+   "x": 454,
+   "y": 0,
+   "w": 24,
+   "h": 18
+  },
+  "plant_glow_mushrooms": {
+   "x": 479,
+   "y": 0,
+   "w": 30,
+   "h": 22
+  },
+  "node_iron_ore": {
+   "x": 0,
+   "y": 47,
+   "w": 30,
+   "h": 26
+  },
+  "node_dried_herb": {
+   "x": 31,
+   "y": 47,
+   "w": 24,
+   "h": 28
+  },
+  "node_timber_log_pile": {
+   "x": 56,
+   "y": 47,
+   "w": 34,
+   "h": 24
+  },
+  "node_thorn_bramble": {
+   "x": 91,
+   "y": 47,
+   "w": 34,
+   "h": 24
+  },
+  "tile_dirt_path": {
+   "x": 126,
+   "y": 47,
+   "w": 36,
+   "h": 24
+  },
+  "tile_forest_grass": {
+   "x": 163,
+   "y": 47,
+   "w": 36,
+   "h": 24
+  },
+  "tile_cobble_ruin": {
+   "x": 200,
+   "y": 47,
+   "w": 36,
+   "h": 24
+  },
+  "tile_mud_water_edge": {
+   "x": 237,
+   "y": 47,
+   "w": 36,
+   "h": 24
+  },
+  "tile_scorched_ash": {
+   "x": 274,
+   "y": 47,
+   "w": 36,
+   "h": 24
+  },
+  "camp_campfire_hub": {
+   "x": 311,
+   "y": 47,
+   "w": 44,
+   "h": 40
+  },
+  "camp_station_forge": {
+   "x": 356,
+   "y": 47,
+   "w": 40,
+   "h": 34
+  },
+  "camp_station_herbalist": {
+   "x": 397,
+   "y": 47,
+   "w": 40,
+   "h": 34
+  },
+  "camp_station_map": {
+   "x": 438,
+   "y": 47,
+   "w": 34,
+   "h": 38
+  },
+  "ruin_archway": {
+   "x": 0,
+   "y": 88,
+   "w": 44,
+   "h": 44
+  },
+  "ruin_broken_pillar": {
+   "x": 45,
+   "y": 88,
+   "w": 28,
+   "h": 34
+  },
+  "ruin_waypoint_shrine": {
+   "x": 74,
+   "y": 88,
+   "w": 44,
+   "h": 46
+  },
+  "ruin_fog_gate": {
+   "x": 119,
+   "y": 88,
+   "w": 52,
+   "h": 50
+  },
+  "prop_chest_closed": {
+   "x": 172,
+   "y": 88,
+   "w": 36,
+   "h": 28
+  },
+  "prop_chest_open": {
+   "x": 209,
+   "y": 88,
+   "w": 36,
+   "h": 34
+  },
+  "prop_crate_barrel_pile": {
+   "x": 246,
+   "y": 88,
+   "w": 42,
+   "h": 32
+  },
+  "prop_signpost": {
+   "x": 289,
+   "y": 88,
+   "w": 28,
+   "h": 38
+  },
+  "prop_brazier": {
+   "x": 318,
+   "y": 88,
+   "w": 34,
+   "h": 38
+  },
+  "prop_palisade": {
+   "x": 353,
+   "y": 88,
+   "w": 42,
+   "h": 32
+  },
+  "prop_tent": {
+   "x": 396,
+   "y": 88,
+   "w": 44,
+   "h": 36
+  },
+  "prop_lantern_post": {
+   "x": 441,
+   "y": 88,
+   "w": 30,
+   "h": 40
+  },
+  "pickup_gold_coins": {
+   "x": 472,
+   "y": 88,
+   "w": 16,
+   "h": 16
+  },
+  "pickup_cloth_bundle": {
+   "x": 489,
+   "y": 88,
+   "w": 16,
+   "h": 16
+  },
+  "pickup_heal_vial": {
+   "x": 0,
+   "y": 139,
+   "w": 16,
+   "h": 16
+  },
+  "pickup_steel_blade": {
+   "x": 17,
+   "y": 139,
+   "w": 16,
+   "h": 16
+  },
+  "pickup_relic_shard": {
+   "x": 34,
+   "y": 139,
+   "w": 16,
+   "h": 16
+  },
+  "pickup_brass_key": {
+   "x": 51,
+   "y": 139,
+   "w": 16,
+   "h": 16
+  }
+ }
+}
