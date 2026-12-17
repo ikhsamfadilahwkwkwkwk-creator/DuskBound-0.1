@@ -1,0 +1,122 @@
+name: Build APK
+
+on:
+  # otomatis setelah workflow "Unzip Duskbound" selesai
+  # (push oleh GITHUB_TOKEN tidak memicu event push, jadi dipicu lewat workflow_run)
+  workflow_run:
+    workflows: ["Unzip Duskbound"]
+    types: [completed]
+  # push manual ke source game
+  push:
+    paths-ignore:
+      - "*.zip"
+      - "**/*.md"
+      - ".github/workflows/unzip.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP_ID: com.duskbound.game
+      APP_NAME: Duskbound
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_branch || github.ref }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Siapkan folder web (www)
+        run: |
+          set -euo pipefail
+          if [ ! -f index.html ]; then
+            echo "::error::index.html tidak ditemukan di root repo"
+            exit 1
+          fi
+          rm -rf www
+          mkdir -p www
+          cp index.html www/
+          if [ -d assets ]; then cp -r assets www/assets; fi
+          test -f www/index.html
+          ls -la www
+
+      - name: Siapkan package.json & Capacitor
+        run: |
+          set -euo pipefail
+          if [ ! -f package.json ]; then
+            printf '{"name":"duskbound","version":"1.0.0","private":true}\n' > package.json
+          fi
+          npm install --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          printf '{"appId":"%s","appName":"%s","webDir":"www","android":{"allowMixedContent":false}}\n' "$APP_ID" "$APP_NAME" > capacitor.config.json
+          cat capacitor.config.json
+
+      - name: Tambah platform Android
+        run: |
+          set -euo pipefail
+          if [ ! -d android ]; then npx cap add android; fi
+          mkdir -p android/app/src/main/assets
+          npx cap sync android
+
+      - name: Paksa orientasi landscape
+        run: |
+          set -euo pipefail
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if ! grep -q "screenOrientation" "$MANIFEST"; then
+            sed -i 's|<activity|<activity android:screenOrientation="sensorLandscape"|' "$MANIFEST"
+          fi
+          grep -n "screenOrientation" "$MANIFEST"
+
+      - name: Konfigurasi Android SDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          if [ -z "$SDK" ] || [ ! -d "$SDK" ]; then
+            echo "::error::Android SDK tidak ditemukan di runner"
+            exit 1
+          fi
+          printf 'sdk.dir=%s\n' "$SDK" > android/local.properties
+          cat android/local.properties
+          SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKM" ]; then yes | "$SDKM" --licenses > /dev/null || true; fi
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Cek hasil APK
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$APK"
+          mv "$APK" "Duskbound-debug.apk"
+          ls -la "Duskbound-debug.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Duskbound-debug-apk
+          path: Duskbound-debug.apk
+          if-no-files-found: error
